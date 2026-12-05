@@ -169,6 +169,7 @@ pre-commit: repacked msgraph-expert.skill ( 28K)
 | Staged change under `msgraph-expert/` | Repacks and stages the archive |
 | Only non-skill files staged | Skips; archive untouched |
 | Skill directory deleted | Drops the stale archive from the commit |
+| Symlink staged under `msgraph-expert/` | Blocks the commit, so a link target outside the repo is never packed |
 | `zip` unavailable | Warns and lets the commit proceed |
 
 Bypass once with `git commit --no-verify`. The hook is repo-agnostic — it locates the skill

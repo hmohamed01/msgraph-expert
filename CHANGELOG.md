@@ -10,7 +10,9 @@ All notable changes to the msgraph-expert skill are documented in this file.
   Packs from the git index rather than the working tree, so the archive matches the commit
   even under partial staging (`git add -p`). Skips commits that touch no skill files, drops
   the archive if the skill directory is removed, and degrades to a warning when `zip` is
-  unavailable. Repo-agnostic: locates the skill directory via `*/SKILL.md`
+  unavailable. Refuses to commit symlinks staged under the skill directory, since `zip`
+  would follow them and pack their targets, possibly files outside the repository, into
+  the published archive. Repo-agnostic: locates the skill directory via `*/SKILL.md`
 - `.githooks/install.sh` — sets `core.hooksPath` to the tracked hooks directory, since git
   does not clone `.git/hooks`
 
